@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <section class="hero-section">
+      <h1>Invoice Generator</h1>
+      <p>Create professional invoices with automatic totals, PDF download, and print-ready preview.</p>
+    </section>
+
+    <section class="invoice-layout">
+      <div class="form-panel">
+        <h2>Invoice Details</h2>
+
+        <form id="invoiceForm" autocomplete="off">
+          <div class="form-section">
+            <h3>Business Information</h3>
+
+            <label>Business Name *</label>
+            <input type="text" id="businessName" autocomplete="off" />
+
+            <label>Business Email *</label>
+            <input type="email" id="businessEmail" autocomplete="off" />
+
+            <label>Business Address</label>
+            <textarea id="businessAddress" autocomplete="off"></textarea>
+          </div>
+
+          <div class="form-section">
+            <h3>Customer Information</h3>
+
+            <label>Customer Name *</label>
+            <input type="text" id="customerName" autocomplete="off" />
+
+            <label>Customer Email *</label>
+            <input type="email" id="customerEmail" autocomplete="off" />
+
+            <label>Customer Address</label>
+            <textarea id="customerAddress" autocomplete="off"></textarea>
+          </div>
+
+          <div class="form-section">
+            <h3>Invoice Info</h3>
+
+            <div class="form-row">
+              <div>
+                <label>Invoice Number *</label>
+                <input type="text" id="invoiceNumber" autocomplete="off" />
+              </div>
+
+              <div>
+                <label>Invoice Date *</label>
+                <input type="date" id="invoiceDate" autocomplete="off" />
+              </div>
+            </div>
+
+            <label>Tax Rate (%)</label>
+            <input type="number" id="taxRate" min="0" step="0.01" />
+          </div>
+
+          <div class="form-section invoice-items-section">
+            <h3>Invoice Items</h3>
+
+            <label>Item Description</label>
+            <input type="text" id="itemName" autocomplete="off" />
+
+            <div class="form-row">
+              <div>
+                <label>Quantity</label>
+                <input type="number" id="itemQuantity" min="1" />
+              </div>
+
+              <div>
+                <label>Price ($)</label>
+                <input type="number" id="itemPrice" min="0" step="0.01" />
+              </div>
+            </div>
+
+            <button type="button" id="addItemBtn" class="secondary-btn">+ Add Item</button>
+
+            <div id="itemsList" class="items-list"></div>
+          </div>
+
+          <p id="message" class="message"></p>
+
+          <div class="button-row">
+            <button type="button" id="generateBtn" class="primary-btn">Generate Invoice</button>
+            <button type="button" id="resetBtn" class="light-btn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-header">
+          <h2>Invoice Preview</h2>
+
+          <div class="preview-actions">
+            <button type="button" id="printBtn" class="print-btn">Print Invoice</button>
+            <button type="button" id="downloadBtn" class="download-btn">Download PDF</button>
+          </div>
+        </div>
+
+        <div id="invoicePreview" class="invoice-preview">
+          <div class="invoice-top">
+            <div>
+              <h2 id="previewBusinessName">Business Name</h2>
+              <p id="previewBusinessEmail">Email</p>
+              <p id="previewBusinessAddress">Address</p>
+            </div>
+
+            <div class="invoice-title-box">
+              <h1>INVOICE</h1>
+              <p id="previewInvoiceNumber">Invoice Number</p>
+              <p id="previewInvoiceDate">Date</p>
+            </div>
+          </div>
+
+          <div class="bill-to-box">
+            <p class="small-label">Bill To</p>
+            <h3 id="previewCustomerName">Customer Name</h3>
+            <p id="previewCustomerEmail">Email</p>
+            <p id="previewCustomerAddress">Address</p>
+          </div>
+
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="previewItems">
+              <tr>
+                <td>No items added</td>
+                <td>-</td>
+                <td>$0.00</td>
+                <td>$0.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="totals-box">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <strong id="previewSubtotal">$0.00</strong>
+            </div>
+
+            <div class="total-row">
+              <span>Tax</span>
+              <strong id="previewTax">$0.00</strong>
+            </div>
+
+            <div class="total-row grand-total">
+              <span>Total</span>
+              <strong id="previewTotal">$0.00</strong>
+            </div>
+          </div>
+
+          <p class="thank-you-text">Thank you for your business!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
